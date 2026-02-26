@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THEME SYSTEM — CSS Variables
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+  --bg-main: #e2e6ec;
+  --bg-surface: rgba(230, 235, 242, 0.6);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --canvas-opacity: 0.12;
+
+  /* Legacy utility variables — desaturated for light mode */
+  --accent: #334155;
+  /* was cyan, now slate-700 */
+  --accent-soft: rgba(51, 65, 85, 0.06);
+  /* was cyan tint */
+  --glass-blur: 16px;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --scrollbar-track: #d1d5db;
+  --scrollbar-thumb: #9ba3af;
+
+  /* Accent colors — light mode: charcoal/slate, no glow, no neon */
+  --accent-primary: #1e293b;
+  /* deep charcoal (slate-800) */
+  --accent-soft: rgba(30, 41, 59, 0.06);
+  /* very subtle tint */
+  --accent-border: rgba(30, 41, 59, 0.20);
+  /* clean, minimal border */
+  --accent-glow: none;
+  /* strictly no glow in light mode */
+
+  /* Sidebar active state — light mode: slate-700, no glow */
+  --sidebar-active-bg: rgba(30, 41, 59, 0.08);
+  /* charcoal tint */
+  --sidebar-active-text: #334155;
+  /* slate-700, not blue */
+  --sidebar-active-glow: none;
+
+  /* Text highlight & chart stroke — light mode: slate, no neon */
+  --highlight-accent: #334155;
+  /* slate-700 */
+  --chart-primary: #475569;
+  /* slate-600 */
+
+  /* Map internal variables to user requested ones */
+  --bg-primary: var(--bg-main);
+  --glass-bg: var(--bg-surface);
+  --border: var(--border-color);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #0b1220;
+  --bg-surface: rgba(15, 23, 42, 0.6);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  /* Preserving dark mode specifics */
+  --accent: #00f5ff;
+  --accent-soft: rgba(0, 245, 255, 0.15);
+  --glass-blur: 16px;
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.55), 0 0 60px rgba(0, 255, 200, 0.04);
+  --scrollbar-track: #0b0f1a;
+  --scrollbar-thumb: #1e293b;
+
+  /* Accent colors — dark mode: neon cyan */
+  --accent-primary: #00e5ff;
+  --accent-soft: rgba(0, 229, 255, 0.12);
+  --accent-border: rgba(0, 229, 255, 0.4);
+  --accent-glow: 0 0 18px rgba(0, 229, 255, 0.6);
+
+  /* Sidebar active state — dark mode: neon cyan glow */
+  --sidebar-active-bg: rgba(0, 246, 255, 0.10);
+  --sidebar-active-text: #00f6ff;
+  --sidebar-active-glow: 0 0 10px #00f6ff, 0 0 20px rgba(0, 246, 255, 0.3);
+
+  /* Text highlight & chart stroke — dark mode: neon cyan */
+  --highlight-accent: #00e5ff;
+  --chart-primary: #00e5ff;
+
+  /* Map internal variables */
+  --bg-primary: var(--bg-main);
+  --glass-bg: var(--bg-surface);
+  --border: var(--border-color);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TAILWIND THEME TOKENS
+   ═══════════════════════════════════════════════════════════════════════════ */
+@theme {
+  --color-cyber-dark: #0b0f1a;
+  --color-cyber-blue: #00f6ff;
+  --color-cyber-red: #ff003c;
+  --color-cyber-glass: rgba(255, 255, 255, 0.05);
+  --shadow-neon-blue: 0 0 10px #00f6ff, 0 0 20px rgba(0, 246, 255, 0.3);
+  --shadow-neon-red: 0 0 10px #ff003c, 0 0 20px rgba(255, 0, 60, 0.3);
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-gradient-x: gradient-x 15s ease infinite;
+
+  @keyframes gradient-x {
+
+    0%,
+    100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+/* ── Glass utility ── */
+.glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition:
+    background 0.5s ease,
+    border 0.5s ease,
+    box-shadow 0.4s ease,
+    backdrop-filter 0.5s ease;
+}
+
+/* ── Animated Gradient Border ─────────────────────────────────────────────── */
+.animated-gradient-border {
+  position: relative;
+  border-radius: inherit;
+}
+
+.animated-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(45deg, #00f6ff, #ff003c, #00f6ff);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: gradient-border 3s ease infinite;
+  border-radius: inherit;
+}
+
+@keyframes gradient-border {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
