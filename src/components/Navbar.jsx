@@ -27,7 +27,7 @@ const Navbar = ({ theme, toggleTheme, onNotificationToggle }) => {
                         <div className={`absolute inset-0 h-8 w-8 rounded-full blur-md animate-pulse ${isCritical ? 'bg-cyber-red/20' : 'bg-cyber-blue/20'}`} />
                     </div>
                     <span className="bg-gradient-to-r from-cyber-blue to-[var(--text-primary)] bg-clip-text text-xl font-black tracking-widest text-transparent uppercase">
-                        NEURAL<span className="text-cyber-red">CORE</span>
+                        NEURAL<span className="text-cyber-red">SHIELD</span>
                     </span>
                 </div>
 

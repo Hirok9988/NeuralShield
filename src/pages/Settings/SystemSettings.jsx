@@ -116,7 +116,7 @@ const SystemSettings = () => {
     // API
     const [apiKeyVisible, setApiKeyVisible] = useState(false);
     const [apiKey] = useState('nc_sk_2026_a8f3d1k9m2p7q4r6s5t0u3v1w8x2y9z');
-    const [webhookUrl, setWebhookUrl] = useState('https://hooks.neuralcore.io/ingest/xyz123');
+    const [webhookUrl, setWebhookUrl] = useState('https://hooks.neuralshield.io/ingest/xyz123');
     const [keyCopied, setKeyCopied] = useState(false);
     const [keyRegenerated, setKeyRegenerated] = useState(false);
 

@@ -148,7 +148,7 @@ const DriftDetection = ({ driftPercent = 37 }) => {
                             <div className="flex items-center gap-2 mb-3">
                                 <SparklesIcon className="h-4 w-4 text-cyber-blue" />
                                 <span className="text-[9px] font-black uppercase tracking-widest text-cyber-blue">
-                                    NeuralCore AI · Threat Analyst
+                                    NeuralShield AI · Threat Analyst
                                 </span>
                                 <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyber-blue animate-pulse" />
                             </div>

@@ -24,7 +24,7 @@ const PIE_DATA = [
     { label: 'Zero-Day', value: 5 },
 ];
 
-const AI_INSIGHT = `NEURALCORE AI — MONTHLY EXECUTIVE BRIEF
+const AI_INSIGHT = `NEURALSHIELD AI — MONTHLY EXECUTIVE BRIEF
 
 System observed a 14.2% increase in high-severity events compared to the previous 30-day period. The primary threat vector remains port scanning (38%), originating predominantly from subnet 203.0.113.x. A notable uptick in brute-force authentication attempts (27% of events) correlates with the expansion of externally exposed IoT sensors deployed in Phase 3.
 
@@ -277,7 +277,7 @@ const ReportsAnalytics = () => {
                         <div className="flex items-center gap-3 border-b border-cyber-blue/20 bg-cyber-blue/5 px-6 py-4">
                             <SparklesIcon className="h-4 w-4 animate-pulse" style={{ color: 'var(--highlight-accent)' }} />
                             <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.22em]" style={{ color: 'var(--highlight-accent)' }}>NeuralCore AI Insights</h3>
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.22em]" style={{ color: 'var(--highlight-accent)' }}>NeuralShield AI Insights</h3>
                                 <p className="text-[9px] font-mono text-slate-500 mt-0.5">Auto-generated based on selected filters · {dateFrom} to {dateTo}</p>
                             </div>
                             <button onClick={() => setAiOpen(false)} className="ml-auto text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs px-2 font-bold transition-colors">✕</button>
